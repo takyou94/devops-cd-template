@@ -16,3 +16,6 @@ spec:
           image: {{imageName}}
           ports:
             - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: {{projectName}}-config

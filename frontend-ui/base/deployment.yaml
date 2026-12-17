@@ -16,6 +16,6 @@ spec:
           image: {{imageName}}
           ports:
             - containerPort: 3000
-          env:
-            - name: BACKEND_URL
-              value: http://backend-api.develop-backend-api:8090
+          envFrom:
+            - configMapRef:
+                name: {{projectName}}-config
