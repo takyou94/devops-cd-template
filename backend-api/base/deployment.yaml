@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{projectName}}
+spec:
+  selector:
+    matchLabels:
+      app: {{projectName}}
+  template:
+    metadata:
+      labels:
+        app: {{projectName}}
+    spec:
+      containers:
+        - name: {{projectName}}
+          image: {{imageName}}
+          ports:
+            - containerPort: 8080
