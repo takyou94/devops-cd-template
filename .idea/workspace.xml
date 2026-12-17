@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6b28d303-9588-483b-bd91-d335f0459677" name="Changes" comment="" />
+    <list default="true" id="6b28d303-9588-483b-bd91-d335f0459677" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -27,23 +29,23 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.9811169692000827" />
-      <entry key="MS500" value="4.396876321416416" />
-      <entry key="S2" value="9.277364509880606" />
-      <entry key="S5" value="17.251437332213147" />
-      <entry key="S10" value="29.851690215612688" />
-      <entry key="S30" value="53.782089410023524" />
-      <entry key="S60" value="64.35930994196497" />
-      <entry key="M2" value="70.74188291946898" />
-      <entry key="M5" value="74.98371975037729" />
-      <entry key="M10" value="76.47231283820862" />
-      <entry key="M15" value="76.9771439896928" />
-      <entry key="M30" value="77.48635935023742" />
-      <entry key="H1" value="77.74262393088787" />
-      <entry key="H2" value="77.87117270513164" />
-      <entry key="H4" value="77.93555149687003" />
-      <entry key="D1" value="77.9892537382913" />
-      <entry key="W1" value="77.99846470106961" />
+      <entry key="MS100" value="1.000365531009356" />
+      <entry key="MS500" value="1.2841530149223244" />
+      <entry key="S2" value="2.2038571414051953" />
+      <entry key="S5" value="2.990326283715266" />
+      <entry key="S10" value="7.703254713422096" />
+      <entry key="S30" value="43.70787737535024" />
+      <entry key="S60" value="77.30813297049865" />
+      <entry key="M2" value="104.58437114360896" />
+      <entry key="M5" value="126.02224847845297" />
+      <entry key="M10" value="134.21547907380827" />
+      <entry key="M15" value="137.0757776837614" />
+      <entry key="M30" value="140.00338954883355" />
+      <entry key="H1" value="141.49296290443945" />
+      <entry key="H2" value="142.24428495173197" />
+      <entry key="H4" value="142.62159164951456" />
+      <entry key="D1" value="142.93685529308252" />
+      <entry key="W1" value="142.99097744858557" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -65,23 +67,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.9388750957247893" />
-      <entry key="MS500" value="4.370510034363436" />
-      <entry key="S2" value="9.247914437405344" />
-      <entry key="S5" value="17.21035611355199" />
-      <entry key="S10" value="29.81267621923239" />
-      <entry key="S30" value="53.759674981436326" />
-      <entry key="S60" value="64.3462053393249" />
-      <entry key="M2" value="70.73477274882607" />
-      <entry key="M5" value="74.98072929095706" />
-      <entry key="M10" value="76.47079208162533" />
-      <entry key="M15" value="76.97612439245101" />
-      <entry key="M30" value="77.48584664980824" />
-      <entry key="H1" value="77.74236685105586" />
-      <entry key="H2" value="77.87104398228796" />
-      <entry key="H4" value="77.93548708965064" />
-      <entry key="D1" value="77.98924299738836" />
-      <entry key="W1" value="77.99846316649894" />
+      <entry key="MS100" value="0.8830507526687323" />
+      <entry key="MS500" value="1.2174948701708646" />
+      <entry key="S2" value="2.109686862517066" />
+      <entry key="S5" value="2.9311789095419623" />
+      <entry key="S10" value="7.659191612569615" />
+      <entry key="S30" value="43.673437667346256" />
+      <entry key="S60" value="77.28316074820013" />
+      <entry key="M2" value="104.56889695043569" />
+      <entry key="M5" value="126.01514347424181" />
+      <entry key="M10" value="134.21175381217122" />
+      <entry key="M15" value="137.07325413284482" />
+      <entry key="M30" value="140.0021073224803" />
+      <entry key="H1" value="141.49231659646358" />
+      <entry key="H2" value="142.2439604886444" />
+      <entry key="H4" value="142.6214290893869" />
+      <entry key="D1" value="142.93682815397975" />
+      <entry key="W1" value="142.99097357044897" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -93,26 +95,26 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-template",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "프로젝트",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.2",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-template&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;프로젝트&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
       <module name="devops-cd-template" />

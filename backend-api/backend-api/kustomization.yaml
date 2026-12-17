@@ -6,6 +6,7 @@ resources:
 patches:
   - path: deployment.yaml
   - path: service.yaml
+  - path: configmap.yaml
 images:
   - name: {{imageName}}
     newTag: latest
