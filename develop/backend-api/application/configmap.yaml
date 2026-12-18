@@ -1,0 +1,27 @@
+# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-template/develop/backend-api/application/configmap.yaml
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: {{projectName}}-develop-configmap
+data:
+  # --- 향후 패키지 로깅 / DB(p6spy, Hibernate) / 사내 SSL 연동 시 JAVA_TOOL_OPTIONS 내부에 추가 ---
+  # (YAML '>-' 블록 안에서는 #이 주석이 아니라 JVM 인자로 들어가므로 블록 바깥에 둡니다)
+  # -Dlogging.level.{{basePackage}}=DEBUG
+  # -Dlogging.level.p6spy=DEBUG
+  # -Dlogging.level.org.hibernate.SQL=DEBUG
+  # -Dlogging.level.org.hibernate.type.descriptor.sql=TRACE
+  # -Dcom.sun.net.ssl.checkRevocation=false
+  # -Dcom.sun.security.enableCRLDP=false
+  # -Djdk.tls.client.enableStatusRequestExtension=false
+  JAVA_TOOL_OPTIONS: >-
+    -XX:+UseContainerSupport
+    -XX:InitialRAMPercentage=50.0
+    -XX:MaxRAMPercentage=75.0
+    -XX:+UseG1GC
+    -Dserver.port=8090
+    -Dspring.jline.enabled=false
+    -Dspring.shell.history.enabled=false
+    -Dspring.profiles.active=dev
+    -Dlogging.level.root=INFO
+    -Dlogging.level.org.springframework=INFO
+  TZ: "Asia/Seoul"

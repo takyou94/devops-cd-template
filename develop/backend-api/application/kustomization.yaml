@@ -1,0 +1,27 @@
+# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-template/develop/backend-api/application/kustomization.yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../base
+patches:
+  - target:
+      kind: ConfigMap
+      name: base-configmap-change
+    path: configmap.yaml
+    options:
+      allowNameChange: true
+  - target:
+      kind: Service
+      name: base-change
+    path: service.yaml
+    options:
+      allowNameChange: true
+  - target:
+      kind: Deployment
+      name: base-deployment-change
+    path: deployment.yaml
+    options:
+      allowNameChange: true
+images:
+  - name: {{acrHost}}/{{imageRepository}}
+    newTag: "{{version}}"

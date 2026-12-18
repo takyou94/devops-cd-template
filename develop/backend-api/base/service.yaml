@@ -1,0 +1,14 @@
+# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-template/develop/backend-api/base/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: base-change
+  namespace: {{namespace}}
+spec:
+  selector:
+    app: base-change
+  type: ClusterIP
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8090

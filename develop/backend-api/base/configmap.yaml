@@ -1,0 +1,10 @@
+# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-template/develop/backend-api/base/configmap.yaml
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: base-configmap-change
+  namespace: {{namespace}}
+data:
+  JAVA_OPTIONS: -Duser.language=ko -Duser.country=KR
+  SPRING_PROFILES_ACTIVE: dev
+  MANAGEMENT_HEALTH_ELASTICSEARCH_ENABLED: "false"

@@ -1,0 +1,42 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: {{projectName}}-develop-application-set
+  namespace: argocd
+spec:
+  # {{projectName}} 형태는 저장소 렌더링용, {{ .projectName }} 형태는 Argo CD(goTemplate)용으로 구분
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - list:
+        elements:
+          - projectName: "{{projectName}}"
+            namespace: "{{namespace}}"
+            acrHost: "{{acrHost}}"
+            imageRepository: "{{imageRepository}}"
+            # --- 향후 ApplicationSet 단에서 태그를 직접 제어할 때 해제 ---
+            # version: "{{version}}"
+  template:
+    metadata:
+      name: '{{ .projectName }}-develop-as'
+    spec:
+      project: default
+      source:
+        repoURL: {{repoURL}}
+        targetRevision: HEAD
+        path: develop/backend-api/application
+        # --- kustomization.yaml의 newTag를 덮어쓰므로 현재는 주석 처리 ---
+        # kustomize:
+        #   images:
+        #     - '{{ .acrHost }}/{{ .imageRepository }}:{{ .version }}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{ .namespace }}'
+      syncPolicy:
+        # --- CD 워크플로우의 sync 입력(true/false)으로 제어하므로 현재는 주석 처리 ---
+        # automated:
+        #   prune: true
+        #   selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ApplyOutOfSyncOnly=true

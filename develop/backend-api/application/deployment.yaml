@@ -1,0 +1,105 @@
+# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-template/develop/backend-api/application/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{projectName}}-develop-deploy
+spec:
+  replicas: {{replicas}}
+  selector:
+    matchLabels:
+      app: {{projectName}}-develop
+  template:
+    metadata:
+      labels:
+        app: {{projectName}}-develop
+        color: develop
+    spec:
+      # --- 향후 Workload Identity / ServiceAccount 연동 시 해제 ---
+      # serviceAccountName: {{projectName}}-develop-sa
+      # --- 향후 내부 도메인 / IP 연동 시 해제 ---
+      # hostAliases:
+      #   - ip: "{{hostAliasIp}}"
+      #     hostnames:
+      #       - "api.develop.example.co.kr"
+      #       - "alertmanager.develop.example.co.kr"
+      #       - "thanos.develop.example.co.kr"
+      #       - "prometheus.develop.example.co.kr"
+      #       - "elasticsearch.develop.example.co.kr"
+      containers:
+        - name: {{projectName}}-develop
+          image: {{acrHost}}/{{imageRepository}}
+          ports:
+            - containerPort: 8090
+              name: http
+          resources:
+            requests:
+              memory: "{{memoryRequest}}"
+              # cpu: "{{cpuRequest}}"
+            limits:
+              memory: "{{memoryLimit}}"
+              # cpu: "{{cpuLimit}}"
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+          envFrom:
+            - configMapRef:
+                name: {{projectName}}-develop-configmap
+            # --- 향후 Secret / Key Vault 연동 시 해제 ---
+            # - secretRef:
+            #     name: {{projectName}}-develop-secret
+          env:
+            # --- 향후 NAS 스토리지 / 파일 로그 적재 연동 시 해제 (PVC 마운트 필요) ---
+            # - name: LOG_DIR
+            #   value: /nas-storage/backend/api
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            # --- 향후 Azure Key Vault CSI 연동 시 해제 ---
+            # - name: kv-csi-volume
+            #   mountPath: /mnt/secrets-store
+            #   readOnly: true
+            # --- 향후 NAS 로그 볼륨 연동 시 해제 ---
+            # - name: nas-storage
+            #   mountPath: /nas-storage
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8090
+              scheme: HTTP
+            initialDelaySeconds: 60
+            timeoutSeconds: 30
+            periodSeconds: 30
+            successThreshold: 1
+            failureThreshold: 5
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8090
+              scheme: HTTP
+            initialDelaySeconds: 60
+            timeoutSeconds: 30
+            periodSeconds: 30
+            successThreshold: 1
+            failureThreshold: 5
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        # --- 향후 Azure Key Vault CSI 연동 시 해제 ---
+        # - name: kv-csi-volume
+        #   csi:
+        #     driver: secrets-store.csi.k8s.io
+        #     readOnly: true
+        #     volumeAttributes:
+        #       secretProviderClass: {{projectName}}-develop-spc
+        # --- 향후 NAS 로그 볼륨 연동 시 해제 ---
+        # - name: nas-storage
+        #   persistentVolumeClaim:
+        #     claimName: {{projectName}}-develop-nas-pvc
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 50%

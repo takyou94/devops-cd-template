@@ -1,7 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: {{projectName}}-config
-data:
-  APP_ENV: {{appEnv}}
-  JAVA_OPTS: "{{javaOpts}}"

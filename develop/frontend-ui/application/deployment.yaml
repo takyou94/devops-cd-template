@@ -1,0 +1,85 @@
+# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-template/develop/frontend-ui/application/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{projectName}}-develop-deploy
+spec:
+  replicas: {{replicas}}
+  selector:
+    matchLabels:
+      app: {{projectName}}-develop
+  template:
+    metadata:
+      labels:
+        app: {{projectName}}-develop
+        color: develop
+    spec:
+      # --- 향후 Workload Identity / ServiceAccount 연동 시 해제 ---
+      # serviceAccountName: {{projectName}}-develop-sa
+      containers:
+        - name: {{projectName}}-develop
+          image: {{acrHost}}/{{imageRepository}}
+          ports:
+            - containerPort: {{containerPort}}
+              name: http
+          resources:
+            requests:
+              memory: "{{memoryRequest}}"
+              # cpu: "{{cpuRequest}}"
+            limits:
+              memory: "{{memoryLimit}}"
+              # cpu: "{{cpuLimit}}"
+          securityContext:
+            allowPrivilegeEscalation: false
+          envFrom:
+            - configMapRef:
+                name: {{projectName}}-develop-configmap
+            # --- 향후 Secret / Key Vault 연동 시 해제 ---
+            # - secretRef:
+            #     name: {{projectName}}-develop-secret
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            # --- 향후 Azure Key Vault CSI 연동 시 해제 ---
+            # - name: kv-csi-volume
+            #   mountPath: /mnt/secrets-store
+            #   readOnly: true
+          readinessProbe:
+            httpGet:
+              path: {{healthPath}}
+              port: {{containerPort}}
+              scheme: HTTP
+            initialDelaySeconds: 30
+            timeoutSeconds: 10
+            periodSeconds: 30
+            successThreshold: 1
+            failureThreshold: 5
+          livenessProbe:
+            httpGet:
+              path: {{healthPath}}
+              port: {{containerPort}}
+              scheme: HTTP
+            initialDelaySeconds: 30
+            timeoutSeconds: 10
+            periodSeconds: 30
+            successThreshold: 1
+            failureThreshold: 5
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        # --- 향후 Azure Key Vault CSI 연동 시 해제 ---
+        # - name: kv-csi-volume
+        #   csi:
+        #     driver: secrets-store.csi.k8s.io
+        #     readOnly: true
+        #     volumeAttributes:
+        #       secretProviderClass: {{projectName}}-develop-spc
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 50%
