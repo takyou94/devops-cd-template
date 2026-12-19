@@ -2,41 +2,41 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{projectName}}-develop-deploy
+  name: {{projectName}}-{{env}}-deploy
 spec:
-  replicas: {{replicas}}
+  replicas: 1
   selector:
     matchLabels:
-      app: {{projectName}}-develop
+      app: {{projectName}}-{{env}}
   template:
     metadata:
       labels:
-        app: {{projectName}}-develop
-        color: develop
+        app: {{projectName}}-{{env}}
+        color: {{env}}
     spec:
-      # --- 향후 Workload Identity / ServiceAccount 연동 시 해제 ---
-      # serviceAccountName: {{projectName}}-develop-sa
+      # --- 향후 Workload Identity / ServiceAccount 연동 시 주석 해제 ---
+      # serviceAccountName: {{projectName}}-{{env}}-sa
       containers:
-        - name: {{projectName}}-develop
-          image: {{acrHost}}/{{imageRepository}}
+        - name: {{projectName}}-{{env}}
+          image: {{image}}
           ports:
             - containerPort: {{containerPort}}
               name: http
           resources:
             requests:
-              memory: "{{memoryRequest}}"
-              # cpu: "{{cpuRequest}}"
+              memory: "256Mi"
+              # cpu: "100m"
             limits:
-              memory: "{{memoryLimit}}"
-              # cpu: "{{cpuLimit}}"
+              memory: "512Mi"
+              # cpu: "300m"
           securityContext:
             allowPrivilegeEscalation: false
           envFrom:
             - configMapRef:
-                name: {{projectName}}-develop-configmap
-            # --- 향후 Secret / Key Vault 연동 시 해제 ---
+                name: {{projectName}}-{{env}}-configmap
+            # --- 향후 Secret / Key Vault 연동 시 주석 해제 ---
             # - secretRef:
-            #     name: {{projectName}}-develop-secret
+            #     name: {{env}}-{{projectName}}-secret
           env:
             - name: POD_NAME
               valueFrom:
@@ -45,13 +45,9 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp
-            # --- 향후 Azure Key Vault CSI 연동 시 해제 ---
-            # - name: kv-csi-volume
-            #   mountPath: /mnt/secrets-store
-            #   readOnly: true
           readinessProbe:
             httpGet:
-              path: {{healthPath}}
+              path: /api/health
               port: {{containerPort}}
               scheme: HTTP
             initialDelaySeconds: 30
@@ -61,7 +57,7 @@ spec:
             failureThreshold: 5
           livenessProbe:
             httpGet:
-              path: {{healthPath}}
+              path: /api/health
               port: {{containerPort}}
               scheme: HTTP
             initialDelaySeconds: 30
@@ -72,13 +68,6 @@ spec:
       volumes:
         - name: tmp
           emptyDir: {}
-        # --- 향후 Azure Key Vault CSI 연동 시 해제 ---
-        # - name: kv-csi-volume
-        #   csi:
-        #     driver: secrets-store.csi.k8s.io
-        #     readOnly: true
-        #     volumeAttributes:
-        #       secretProviderClass: {{projectName}}-develop-spc
   strategy:
     type: RollingUpdate
     rollingUpdate:
