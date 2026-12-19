@@ -22,6 +22,13 @@ patches:
     path: deployment.yaml
     options:
       allowNameChange: true
+  # --- 향후 Azure AKS (Key Vault CSI) 전환 시 주석 해제 ---
+  # - target:
+  #     kind: SecretProviderClass
+  #     name: base-secretproviderclass-change
+  #   path: secretprovider.yaml
+  #   options:
+  #     allowNameChange: true
 images:
-  - name: {{acrHost}}/{{imageRepository}}
-    newTag: "{{version}}"
+  - name: {{image}}
+    newTag: "{{imageTag}}"
