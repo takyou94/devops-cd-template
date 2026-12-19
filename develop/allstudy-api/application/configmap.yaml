@@ -2,17 +2,8 @@
 kind: ConfigMap
 apiVersion: v1
 metadata:
-  name: {{projectName}}-develop-configmap
+  name: {{projectName}}-{{env}}-configmap
 data:
-  # --- 향후 패키지 로깅 / DB(p6spy, Hibernate) / 사내 SSL 연동 시 JAVA_TOOL_OPTIONS 내부에 추가 ---
-  # (YAML '>-' 블록 안에서는 #이 주석이 아니라 JVM 인자로 들어가므로 블록 바깥에 둡니다)
-  # -Dlogging.level.{{basePackage}}=DEBUG
-  # -Dlogging.level.p6spy=DEBUG
-  # -Dlogging.level.org.hibernate.SQL=DEBUG
-  # -Dlogging.level.org.hibernate.type.descriptor.sql=TRACE
-  # -Dcom.sun.net.ssl.checkRevocation=false
-  # -Dcom.sun.security.enableCRLDP=false
-  # -Djdk.tls.client.enableStatusRequestExtension=false
   JAVA_TOOL_OPTIONS: >-
     -XX:+UseContainerSupport
     -XX:InitialRAMPercentage=50.0
@@ -25,3 +16,4 @@ data:
     -Dlogging.level.root=INFO
     -Dlogging.level.org.springframework=INFO
   TZ: "Asia/Seoul"
+  DB_URL: "jdbc:postgresql://host.docker.internal:5432/all_study?currentSchema=allstudy"
