@@ -7,8 +7,9 @@ metadata:
 spec:
   selector:
     app: base-change
-  type: ClusterIP
+  type: LoadBalancer
   ports:
-    - protocol: TCP
-      port: 80
+    - name: http
+      protocol: TCP
+      port: {{containerPort}}
       targetPort: {{containerPort}}
