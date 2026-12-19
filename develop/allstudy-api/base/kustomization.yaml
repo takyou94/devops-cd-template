@@ -5,3 +5,6 @@ resources:
   - configmap.yaml
   - deployment.yaml
   - service.yaml
+  - serviceaccount.yaml
+  # --- 향후 Azure AKS (Key Vault CSI) 전환 시 주석 해제 ---
+  # - secretprovider.yaml
