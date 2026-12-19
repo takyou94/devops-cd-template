@@ -1,8 +1,8 @@
-# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-template/develop/frontend-ui/application-set/ApplicationSet.yaml
+# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-template/develop/allstudy-ui/application-set/ApplicationSet.yaml
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
-  name: {{projectName}}-develop-application-set
+  name: {{projectName}}-{{env}}-application-set
   namespace: argocd
 spec:
   # {{projectName}} 형태는 저장소 렌더링용, {{ .projectName }} 형태는 Argo CD(goTemplate)용으로 구분
@@ -12,6 +12,7 @@ spec:
     - list:
         elements:
           - projectName: "{{projectName}}"
+            env: "{{env}}"
             namespace: "{{namespace}}"
             acrHost: "{{acrHost}}"
             imageRepository: "{{imageRepository}}"
@@ -19,13 +20,13 @@ spec:
             # version: "{{version}}"
   template:
     metadata:
-      name: '{{ .projectName }}-develop-as'
+      name: '{{ .projectName }}-{{ .env }}-as'
     spec:
       project: default
       source:
         repoURL: {{repoURL}}
         targetRevision: HEAD
-        path: develop/frontend-ui/application
+        path: develop/allstudy-ui/application
         # --- kustomization.yaml의 newTag를 덮어쓰므로 현재는 주석 처리 ---
         # kustomize:
         #   images:
