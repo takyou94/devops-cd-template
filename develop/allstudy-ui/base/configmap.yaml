@@ -1,6 +1,6 @@
 # 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-template/develop/frontend-ui/base/configmap.yaml
-kind: ConfigMap
 apiVersion: v1
+kind: ConfigMap
 metadata:
   name: base-configmap-change
   namespace: {{namespace}}
