@@ -23,5 +23,5 @@ patches:
     options:
       allowNameChange: true
 images:
-  - name: {{acrHost}}/{{imageRepository}}
-    newTag: "{{version}}"
+  - name: {{image}}
+    newTag: "{{imageTag}}"
