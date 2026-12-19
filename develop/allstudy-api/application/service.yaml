@@ -2,8 +2,8 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{projectName}}-develop
+  name: {{projectName}}-{{env}}
 spec:
   selector:
-    app: {{projectName}}-develop
-    color: develop
+    app: {{projectName}}-{{env}}
+    color: {{env}}
