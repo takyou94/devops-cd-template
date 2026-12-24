@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: base-configmap-change
+  namespace: {{namespace}}
+data:
+  TZ: "Asia/Seoul"

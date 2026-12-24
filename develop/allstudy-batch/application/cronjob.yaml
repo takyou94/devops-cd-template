@@ -1,0 +1,52 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{projectName}}-{{env}}-cronjob
+spec:
+  schedule: "{{cronSchedule}}"
+  timeZone: "Asia/Seoul"
+  suspend: {{suspend}}
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        metadata:
+          labels:
+            app: {{projectName}}-{{env}}
+            color: {{env}}
+        spec:
+          # --- 향후 Workload Identity / ServiceAccount 연동 시 해제 ---
+          # serviceAccountName: {{projectName}}-{{env}}-sa
+          restartPolicy: OnFailure
+          containers:
+            - name: {{projectName}}-{{env}}
+              image: {{image}}
+              resources:
+                requests:
+                  memory: "{{memoryRequest}}"
+                  cpu: "{{cpuRequest}}"
+                limits:
+                  memory: "{{memoryLimit}}"
+                  cpu: "{{cpuLimit}}"
+              securityContext:
+                allowPrivilegeEscalation: false
+              envFrom:
+                - configMapRef:
+                    name: {{projectName}}-{{env}}-configmap
+                # --- 추후 DB 및 외부 API 키 Secret 생성 후 해제 ---
+                # - secretRef:
+                #     name: {{env}}-{{projectName}}-secret
+              env:
+                - name: POD_NAME
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.name
+              volumeMounts:
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: tmp
+              emptyDir: {}

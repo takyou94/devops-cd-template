@@ -1,0 +1,20 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: base-cronjob-change
+  namespace: {{namespace}}
+spec:
+  schedule: "0 0 * * *"
+  suspend: true
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: base-change
+        spec:
+          # --- 향후 Private 레지스트리 / ACR 인증 연동 시 해제 ---
+          # imagePullSecrets:
+          #   - name: acr-auth
+          restartPolicy: OnFailure
+          containers: []

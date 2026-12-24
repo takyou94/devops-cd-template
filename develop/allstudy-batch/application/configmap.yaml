@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{projectName}}-{{env}}-configmap
+data:
+  # --- 추후 DB 연결 시 해제 ---
+  # DB_URL: "jdbc:postgresql://host.docker.internal:5432/all_study?currentSchema=allstudy"
+  JAVA_OPTIONS: "-Duser.language=ko -Duser.country=KR"
+  JAVA_TOOL_OPTIONS: "-XX:+UseContainerSupport -XX:InitialRAMPercentage=50.0 -XX:MaxRAMPercentage=75.0 -XX:+UseG1GC -Dspring.profiles.active={{env}} -Dlogging.level.root=INFO -Dlogging.level.org.springframework.batch=INFO"
+  SPRING_PROFILES_ACTIVE: "{{env}}"
+  BATCH_JOB_NAME: "{{batchJobName}}"
