@@ -24,6 +24,8 @@ spec:
           containers:
             - name: {{projectName}}-{{env}}
               image: {{image}}
+              args:
+                - "--spring.batch.job.name={{batchJobName}}"
               resources:
                 requests:
                   memory: "{{memoryRequest}}"
@@ -36,9 +38,8 @@ spec:
               envFrom:
                 - configMapRef:
                     name: {{projectName}}-{{env}}-configmap
-                # --- 추후 DB 및 외부 API 키 Secret 생성 후 해제 ---
-                # - secretRef:
-                #     name: {{env}}-{{projectName}}-secret
+                - secretRef:
+                    name: {{env}}-{{projectName}}-secret
               env:
                 - name: POD_NAME
                   valueFrom:
