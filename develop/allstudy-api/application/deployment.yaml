@@ -23,6 +23,13 @@ spec:
       #       - "thanos.develop.example.co.kr"
       #       - "prometheus.develop.example.co.kr"
       #       - "elasticsearch.develop.example.co.kr"
+      initContainers:
+        - name: init-media-dir
+          image: busybox:1.36
+          command: ["sh", "-c", "mkdir -p /data/media/senses && chmod -R 777 /data/media"]
+          volumeMounts:
+            - name: media-data
+              mountPath: /data/media
       containers:
         - name: {{projectName}}-{{env}}
           image: {{image}}
@@ -78,6 +85,9 @@ spec:
       volumes:
         - name: tmp
           emptyDir: {}
+        - name: media-data
+          persistentVolumeClaim:
+            claimName: {{projectName}}-dev-media-pvc
         # --- 향후 Azure Key Vault CSI 전환 시 주석 해제 ---
         # - name: kv-csi-volume
         #   csi:
