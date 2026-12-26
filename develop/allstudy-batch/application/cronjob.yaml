@@ -29,7 +29,6 @@ spec:
                 - "topic={{batchTopic}}"
                 - "topicNameKo={{batchTopicNameKo}}"
                 - "maxWords={{batchMaxWords}}"
-                - "maxImages={{batchMaxImages}}"
               resources:
                 requests:
                   memory: "{{memoryRequest}}"
