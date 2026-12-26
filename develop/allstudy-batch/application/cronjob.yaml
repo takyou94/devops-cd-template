@@ -25,7 +25,11 @@ spec:
             - name: {{projectName}}-{{env}}
               image: {{image}}
               args:
-                - "--spring.batch.job.name={{batchJobName}}"
+                - "--job.name={{batchJobName}}"
+                - "topic={{batchTopic}}"
+                - "topicNameKo={{batchTopicNameKo}}"
+                - "maxWords={{batchMaxWords}}"
+                - "maxImages={{batchMaxImages}}"
               resources:
                 requests:
                   memory: "{{memoryRequest}}"
